@@ -1,0 +1,67 @@
+/* إعادة ضبط بسيطة */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; font-family: "Tahoma", "Segoe UI", Arial, sans-serif; background:#f3f4f6; color:#111; }
+
+/* الحاوية */
+.container { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+
+/* البطاقة */
+.card {
+  width:100%; max-width:560px; background:#fff; border-radius:12px; padding:22px; box-shadow: 0 8px 30px rgba(2,6,23,0.06);
+}
+
+/* عنوان */
+.title { text-align:center; margin:0 0 10px; font-size:20px; color:#0f172a; }
+
+/* شريط التقدم */
+.progress { display:flex; gap:10px; justify-content:center; margin:10px 0 18px; }
+.progress-step {
+  width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:#e6e7ea; color:#6b7280; font-weight:700;
+}
+.progress-step.active { background:#2563eb; color:#fff; transform:scale(1.05); }
+
+/* الأخطاء */
+.error { color:#b91c1c; text-align:center; min-height:20px; margin-bottom:8px; }
+
+/* خطوات */
+.step { display:none; animation:fadeIn .18s ease; }
+.step.active { display:block; }
+
+/* الحقول */
+label { display:block; margin:10px 0 6px; font-size:14px; color:#0f172a; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], select {
+  width:100%; padding:10px 12px; border:1px solid #e5e7eb; border-radius:8px; font-size:14px;
+  background:#fff;
+}
+.pw-row { display:flex; gap:8px; align-items:center; }
+.pw-row input { flex:1; }
+.toggle-pw {
+  background:#f1f5f9; border:1px solid #e2e8f0; padding:8px 10px; border-radius:8px; cursor:pointer;
+}
+
+/* الملخص */
+.summary { background:#f8fafc; border:1px dashed #cbd5e1; padding:12px; border-radius:8px; min-height:70px; }
+
+/* الأزرار */
+.actions { display:flex; gap:10px; justify-content:flex-end; margin-top:14px; }
+.btn {
+  padding:10px 14px; border-radius:8px; border:0; cursor:pointer; font-weight:700; background:#e6eefc; color:#0f172a;
+}
+.btn:hover { opacity:0.95; }
+.btn-next { background:#2563eb; color:#fff; }
+.btn-prev { background:#eef2ff; color:#111; }
+.btn-submit { background:#059669; color:#fff; }
+
+/* صندوق النجاح */
+.success-box { text-align:center; padding:18px; margin-top:8px; }
+
+/* أنيميشن */
+@keyframes fadeIn { from {opacity:0; transform:translateY(6px);} to {opacity:1; transform:none;} }
+
+/* استجابة */
+@media (max-width:480px) {
+  .card { padding:16px; border-radius:10px; }
+  .progress-step { width:30px; height:30px; }
+  .actions { flex-wrap:wrap; justify-content:space-between; }
+}
